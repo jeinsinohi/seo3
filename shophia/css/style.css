@@ -1,0 +1,1495 @@
+/* Shophia — вёрстка макета 10.psd.
+   Раскладка на Flexbox, независимые блоки по БЭМ.
+   Сначала стили для компьютера (как в макете, 1440px), затем медиа-запросы
+   max-width: 1340px, 1100px, 860px, 600px. */
+
+/* ---------- Шрифты (лежат на сайте, без Google Fonts) ---------- */
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/lato-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lato";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/lato-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/playfair-display-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/playfair-display-latin-700-italic.woff2") format("woff2");
+}
+
+/* ---------- Общие правила ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  min-width: 320px;
+  margin: 0;
+  font-family: "Lato", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #141414;
+  background: #fff;
+}
+h1, h2, h3, p, ul, figure, blockquote {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input {
+  font-family: inherit;
+}
+svg {
+  fill: currentColor;
+}
+:focus-visible {
+  outline: 2px solid #ef975b;
+  outline-offset: 2px;
+}
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Блок topbar: верхняя серая полоса ---------- */
+.topbar {
+  font-size: 11px;
+  color: #393939;
+  background: #f2f2f2;
+}
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 0 30px 0 34px;
+}
+.topbar__phone {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  line-height: 40px;
+}
+.topbar__icon {
+  width: 13px;
+  height: 13px;
+}
+.topbar__links {
+  display: flex;
+  text-transform: uppercase;
+}
+.topbar__item {
+  display: flex;
+  align-items: center;
+}
+.topbar__item + .topbar__item::before {
+  content: "|";
+  margin: 0 20px;
+}
+.topbar__link {
+  line-height: 40px;
+  transition: color 0.2s;
+}
+.topbar__link:hover,
+.topbar__phone:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* ---------- Блок header: меню, логотип, соцсети, валюта ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  max-width: 1344px;
+  min-height: 110px;
+  margin: 0 auto 16px;
+  padding: 0 24px;
+}
+.header__nav,
+.header__tools {
+  flex: 1 1 0;
+}
+.header__logo {
+  flex: none;
+  margin: 0 24px;
+  font-size: 0;
+  line-height: 0;
+}
+.header__home {
+  display: block;
+}
+.header__tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 52px;
+}
+
+/* Блок nav: главное меню */
+.nav__list {
+  display: flex;
+  flex-wrap: wrap;
+}
+.nav__link {
+  display: block;
+  padding: 8px 10px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 24px;
+  color: #000;
+  transition: color 0.2s;
+}
+.nav__link:hover {
+  color: #8a6a32;
+}
+
+/* Блок social: кружки соцсетей в шапке */
+.social {
+  display: flex;
+  gap: 12px;
+}
+.social__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d9bf8f;
+  border-radius: 50%;
+  color: #d9bf8f;
+  transition: background 0.2s, color 0.2s;
+}
+.social__link:hover {
+  color: #fff;
+  background: #d9bf8f;
+}
+.social__icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Блок currency: выбор валюты */
+.currency {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 35px;
+  padding: 0 14px;
+  border: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  background: #000;
+  cursor: pointer;
+}
+.currency__icon {
+  width: 10px;
+  height: 10px;
+}
+
+/* ---------- Блок hero: главный баннер ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 48vw;
+  min-height: 560px;
+  max-height: 760px;
+  padding-bottom: 34px;
+  overflow: hidden;
+  color: #fff;
+  background: #8c8782;
+}
+/* белый треугольник сверху */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  z-index: 1;
+  width: 400px;
+  height: 60px;
+  margin-left: -200px;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.hero__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 55px;
+}
+/* рамка из двух белых линий */
+.hero__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 259px;
+  height: 259px;
+  margin: 7px;
+  border: 1px solid #fff;
+  outline: 1px solid #fff;
+  outline-offset: 6px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+.hero__season {
+  font-size: 20px;
+}
+.hero__title {
+  margin-top: 26px;
+  font-size: 59px;
+  color: #000;
+}
+.hero__upto {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 25px;
+  font-size: 20px;
+}
+/* по две линии разной длины слева и справа от «UP TO» */
+.hero__upto::before,
+.hero__upto::after {
+  content: "";
+  width: 60px;
+  height: 5px;
+  background: linear-gradient(#fff, #fff) right top / 33px 1px no-repeat,
+    linear-gradient(#fff, #fff) right bottom / 60px 1px no-repeat;
+}
+.hero__upto::after {
+  background: linear-gradient(#fff, #fff) left top / 33px 1px no-repeat,
+    linear-gradient(#fff, #fff) left bottom / 60px 1px no-repeat;
+}
+.hero__discount {
+  margin-top: 21px;
+  font-size: 31px;
+  color: #000;
+}
+.hero__discount small {
+  margin: 0 4px 0 2px;
+  font-size: 0.75em;
+}
+.hero__btn {
+  display: block;
+  width: 189px;
+  padding: 12px 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+  color: #141414;
+  text-align: center;
+  text-transform: uppercase;
+  background: #ef9d65;
+  transition: background 0.2s;
+}
+.hero__btn:hover {
+  background: #fff;
+}
+/* точки слайдера (ромбы) */
+.hero__dots {
+  position: absolute;
+  bottom: 37px;
+  left: 50%;
+  display: flex;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+.hero__dot {
+  width: 13px;
+  height: 13px;
+  background: #b1b1b1;
+  transform: rotate(45deg);
+}
+.hero__dot--active {
+  background: #000;
+}
+
+/* ---------- Блок benefits: три преимущества-«стрелки» ---------- */
+.benefits {
+  display: flex;
+  max-width: 1344px;
+  margin: 66px auto 0;
+  padding: 0 24px;
+}
+.benefits__item {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 20px;
+  min-height: 100px;
+  padding: 0 44px 0 66px;
+  color: #141414;
+  background: #d9bf8f;
+}
+.benefits__item + .benefits__item {
+  margin-left: -6px;
+}
+.benefits__item--first {
+  padding-left: 32px;
+  clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 50%, calc(100% - 40px) 100%, 0 100%);
+}
+.benefits__item--middle {
+  color: #fff;
+  background: #000;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 40px) 50%, 100% 100%, 0 100%, 40px 50%);
+}
+.benefits__item--last {
+  padding-left: 70px;
+  clip-path: polygon(40px 0, 100% 0, 100% 100%, 40px 100%, 0 50%);
+}
+.benefits__icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+}
+.benefits__text {
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: capitalize;
+}
+.benefits__title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 30px;
+  line-height: 36px;
+  text-transform: uppercase;
+}
+
+/* ---------- Блок title: заголовок раздела с линиями и ромбами ---------- */
+.title {
+  display: flex;
+  align-items: center;
+  max-width: 1296px;
+  margin: 0 auto 60px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 40px;
+  color: #000;
+  text-align: center;
+}
+.title::before,
+.title::after {
+  content: "";
+  flex: 1 1 0;
+  min-width: 16px;
+  height: 1px;
+  background: #eaeaea;
+}
+.title__text {
+  position: relative;
+  flex: 0 0 500px;
+  padding: 0 90px;
+}
+.title__text::before,
+.title__text::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: #d9bf8f;
+  transform: rotate(45deg);
+}
+.title__text::before {
+  left: 61px;
+}
+.title__text::after {
+  right: 61px;
+}
+
+/* ---------- Блок picks: подборка HandPicked ---------- */
+.picks {
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 96px 24px 0;
+}
+.picks__grid {
+  display: flex;
+  gap: 18px;
+}
+.picks__col {
+  display: flex;
+  flex: 400 1 0;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Блок pick: одна плитка подборки */
+.pick {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: #000;
+  background: #e5e5e5;
+}
+.pick__img {
+  width: 100%;
+  transition: transform 0.4s;
+}
+.pick:hover .pick__img {
+  transform: scale(1.05);
+}
+/* белая рамка внутри плитки */
+.pick::after {
+  content: "";
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  bottom: 22px;
+  left: 22px;
+  border: 2px solid #fff;
+  pointer-events: none;
+}
+.pick--collection {
+  flex: 460 1 0;
+}
+.pick--collection .pick__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  object-fit: cover;
+}
+/* ботинки: затемнение, «плюс» и кнопка, как в макете */
+.pick--boots::after {
+  border: 0;
+  background: rgba(0, 0, 0, 0.24);
+}
+.pick__plus {
+  position: absolute;
+  top: 46.5%;
+  left: 50%;
+  z-index: 1;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  background: linear-gradient(#d9bf8f, #d9bf8f) center / 100% 2px no-repeat,
+    linear-gradient(#d9bf8f, #d9bf8f) center / 2px 100% no-repeat;
+}
+.pick__btn {
+  position: absolute;
+  top: 72.75%;
+  left: 50%;
+  z-index: 1;
+  width: 109px;
+  margin-left: -54px;
+  padding: 11px 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #141414;
+  text-align: center;
+  text-transform: uppercase;
+  background: #ef975b;
+  transition: background 0.2s;
+}
+.pick:hover .pick__btn {
+  background: #fff;
+}
+/* надписи на плитках */
+.pick__label {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  text-transform: uppercase;
+}
+.pick__label--top {
+  top: 15.5%;
+}
+.pick__label--left {
+  top: 34%;
+  right: auto;
+  left: 56px;
+  align-items: flex-start;
+  text-align: left;
+}
+.pick__label--sale {
+  top: 33.5%;
+}
+.pick__big {
+  font-size: 24px;
+  line-height: 32px;
+}
+.pick__brand {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 24px;
+  font-style: italic;
+  line-height: 32px;
+  text-transform: none;
+}
+.pick--collection .pick__big {
+  margin-top: 12px;
+  font-size: 36px;
+  line-height: 40px;
+  color: #fff;
+}
+.pick__num {
+  font-size: 48px;
+  line-height: 44px;
+}
+.pick__num small {
+  margin-left: 6px;
+  font-size: 0.7em;
+  vertical-align: top;
+}
+.pick__off {
+  font-size: 60px;
+  line-height: 50px;
+}
+
+/* ---------- Блок collection: товары Summer Collection ---------- */
+.collection {
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 96px 24px 0;
+}
+.collection__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 19px;
+  padding: 17px 16px 19px;
+  border: 1px solid #eaeaea;
+}
+
+/* Блок product: карточка товара */
+.product {
+  position: relative;
+  flex: 0 0 calc((100% - 57px) / 4);
+  overflow: hidden;
+}
+/* затемнение при наведении */
+.product::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.product:hover::before {
+  opacity: 1;
+}
+.product__img {
+  width: 100%;
+  transition: transform 0.4s;
+}
+.product:hover .product__img {
+  transform: scale(1.04);
+}
+.product__name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.product__badge {
+  position: absolute;
+  top: 16px;
+  left: 15px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+  color: #141414;
+  background: #feab11;
+}
+.product__badge small {
+  margin: -6px 0 0 2px;
+  font-size: 11px;
+}
+/* кнопка-трапеция */
+.product__cart {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+  width: 198px;
+  margin-left: -99px;
+  padding: 14px 0 13px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  background: #000;
+  clip-path: polygon(21% 0, 79% 0, 100% 100%, 0 100%);
+  transition: background 0.2s, color 0.2s;
+}
+.product:hover .product__cart,
+.product__cart:focus-visible {
+  color: #141414;
+  background: #ef975c;
+}
+
+/* ---------- Блок brands: логотипы брендов ---------- */
+.brands {
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 110px 24px 0;
+}
+.brands__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 226px;
+  padding: 0 53px;
+}
+.brands__logo {
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+.brands__logo:hover {
+  opacity: 1;
+}
+
+/* ---------- Блок reviews: отзывы на бежевой полосе ---------- */
+.reviews {
+  padding-top: 68px;
+}
+.reviews__title {
+  max-width: 1344px;
+  padding: 0 24px;
+}
+.reviews__band {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 36px 24px 49px;
+  background: #d9be8f;
+}
+.reviews__band::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 372px;
+  height: 30px;
+  margin-left: -186px;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Блок review: один отзыв */
+.review {
+  display: flex;
+  flex: 0 1 648px;
+  align-items: flex-end;
+  gap: 11px;
+}
+.review--right {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.review__photo {
+  flex: none;
+  width: 254px;
+}
+.review__body {
+  flex: 0 1 290px;
+  padding-bottom: 9px;
+}
+.review__quote {
+  margin-bottom: 50px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  line-height: 30px;
+  color: #3b3226;
+}
+.review__name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 36px;
+  color: #000;
+}
+.review__role {
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #4a4436;
+  text-transform: uppercase;
+}
+
+/* ---------- Блок footer: подвал ---------- */
+.footer {
+  color: #8c8c8c;
+  background: #141414;
+}
+/* чёрная полоса в самом низу */
+.footer::after {
+  content: "";
+  display: block;
+  height: 40px;
+  background: #000;
+}
+.footer__inner {
+  max-width: 1344px;
+  margin: 0 auto;
+  padding: 70px 24px 79px;
+}
+.footer__cols {
+  display: flex;
+  padding-left: 10px;
+}
+/* ширины колонок как в макете: 253, 234, 295px и остальное */
+.footer__col {
+  flex: 253 1 0;
+  padding-right: 16px;
+}
+.footer__col:nth-child(2) {
+  flex-grow: 234;
+}
+.footer__col:nth-child(3) {
+  flex-grow: 295;
+}
+.footer__col--wide {
+  flex: 504 1 0;
+  padding-right: 0;
+}
+.footer__title {
+  margin-bottom: 39px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #fff;
+  text-transform: uppercase;
+}
+.footer__link {
+  display: inline-block;
+  line-height: 30px;
+  transition: color 0.2s;
+}
+.footer__link:hover {
+  color: #d9bf8f;
+}
+.footer__bottom {
+  position: relative;
+  margin-top: 78px;
+  padding-top: 31px;
+  border-top: 1px solid #363636;
+}
+/* маленький треугольник на линии */
+.footer__bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 30px;
+  height: 9px;
+  margin-left: -15px;
+  background: #393939;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.footer__copy {
+  padding-left: 7px;
+  font-size: 11px;
+  line-height: 18px;
+}
+.footer__cards {
+  margin: 21px 0 0 7px;
+}
+.footer__top {
+  position: absolute;
+  top: 45px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #fff;
+  background: #000;
+  transition: background 0.2s, color 0.2s;
+}
+.footer__top:hover {
+  color: #141414;
+  background: #d9bf8f;
+}
+.footer__top-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Блок footer-social: белые кружки соцсетей в подвале */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.footer-social__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: #141414;
+  background: #fff;
+  transition: background 0.2s;
+}
+.footer-social__link:hover {
+  background: #d9bf8f;
+}
+.footer-social__icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Блок subscribe: подписка на рассылку */
+.subscribe {
+  margin-top: 48px;
+}
+.subscribe__title {
+  display: block;
+  margin-bottom: 52px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #fff;
+  text-transform: uppercase;
+}
+.subscribe__in {
+  margin: 0 6px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  text-transform: none;
+}
+.subscribe__row {
+  display: flex;
+  max-width: 360px;
+  height: 40px;
+  padding: 3px;
+  border: 1px solid #3c3c3c;
+}
+.subscribe__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 8px;
+  border: 0;
+  font-size: 12px;
+  color: #fff;
+  background: transparent;
+}
+.subscribe__input::placeholder {
+  color: #8c8c8c;
+  opacity: 1;
+}
+.subscribe__btn {
+  flex: none;
+  width: 101px;
+  border: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  background: #323030;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.subscribe__btn:hover {
+  color: #141414;
+  background: #d9bf8f;
+}
+
+/* =====================================================================
+   Адаптивность
+   ===================================================================== */
+
+/* Ноутбуки 1280–1366px: «стрелки» преимуществ перестают вмещать
+   заголовок 30px, поэтому уменьшаем текст и иконки */
+@media (max-width: 1340px) {
+  .benefits__item {
+    gap: 14px;
+    padding-left: 52px;
+  }
+  .benefits__item--first {
+    padding-left: 28px;
+  }
+  .benefits__icon {
+    width: 40px;
+    height: 40px;
+  }
+  .benefits__title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+/* Планшеты в горизонтальном положении и небольшие ноутбуки (1024px) */
+@media (max-width: 1100px) {
+  .header__tools {
+    gap: 24px;
+  }
+  .social {
+    gap: 8px;
+  }
+  .nav__link {
+    padding: 8px 7px;
+    font-size: 16px;
+  }
+
+  .benefits__item,
+  .benefits__item--first,
+  .benefits__item--last {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 44px;
+    text-align: center;
+  }
+  .benefits__item--first {
+    padding-left: 16px;
+  }
+  .benefits__item--last {
+    padding-right: 16px;
+  }
+  .benefits__icon {
+    width: 30px;
+    height: 30px;
+  }
+  .benefits__text {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .benefits__title {
+    margin-bottom: 2px;
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .pick__big,
+  .pick__brand {
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .pick--collection .pick__big {
+    font-size: 28px;
+    line-height: 34px;
+  }
+  .pick__label--left {
+    left: 40px;
+  }
+  .pick__num {
+    font-size: 40px;
+    line-height: 38px;
+  }
+  .pick__off {
+    font-size: 48px;
+    line-height: 42px;
+  }
+
+  .brands__list {
+    justify-content: space-around;
+    gap: 20px;
+    padding: 0;
+  }
+  .brands__logo {
+    max-width: 118px;
+  }
+
+  .product__cart {
+    width: 86%;
+    margin-left: -43%;
+    font-size: 12px;
+  }
+
+  .review__photo {
+    width: 200px;
+  }
+  .review__body {
+    flex: 1 1 auto;
+  }
+  .review__quote {
+    margin-bottom: 32px;
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .review__name {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .review__role {
+    margin-top: 8px;
+  }
+}
+
+/* Планшеты в вертикальном положении (768–834px) */
+@media (max-width: 860px) {
+  .header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    min-height: 0;
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+  .header__logo {
+    display: flex;
+    flex: 1 1 100%;
+    justify-content: center;
+    order: -1;
+    margin: 0 0 8px;
+  }
+  .header__nav,
+  .header__tools {
+    flex: 0 1 auto;
+  }
+
+  .hero {
+    height: 62vw;
+    min-height: 480px;
+  }
+  .hero::before {
+    width: 240px;
+    height: 36px;
+    margin-left: -120px;
+  }
+
+  .benefits {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 40px;
+  }
+  .benefits__item,
+  .benefits__item--first,
+  .benefits__item--last {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 20px;
+    min-height: 0;
+    padding: 16px 24px;
+    text-align: left;
+    clip-path: none;
+  }
+  .benefits__item + .benefits__item {
+    margin-left: 0;
+  }
+  .benefits__icon {
+    width: 36px;
+    height: 36px;
+  }
+  .benefits__title {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .picks,
+  .collection,
+  .brands {
+    padding-top: 72px;
+  }
+  .reviews {
+    padding-top: 72px;
+  }
+  .title {
+    margin-bottom: 40px;
+    font-size: 26px;
+    line-height: 34px;
+  }
+  .title__text {
+    flex-basis: 420px;
+    padding: 0 70px;
+  }
+  .title__text::before {
+    left: 40px;
+  }
+  .title__text::after {
+    right: 40px;
+  }
+
+  /* большая плитка сверху на всю ширину, остальные 2 × 2 */
+  .picks__grid {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .picks__col {
+    gap: 12px;
+  }
+  .pick--collection {
+    flex: 1 1 100%;
+    order: -1;
+    height: 520px;
+  }
+  .pick--collection .pick__img {
+    object-position: 50% 15%;
+  }
+
+  .collection__grid {
+    justify-content: center;
+  }
+  .product {
+    flex-basis: calc((100% - 38px) / 3);
+  }
+
+  .brands__list {
+    justify-content: center;
+    gap: 32px 48px;
+    min-height: 0;
+    padding: 16px 0;
+  }
+
+  .reviews__band {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 56px 24px 40px;
+  }
+  .review {
+    flex: 0 1 auto;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .footer__inner {
+    padding-top: 56px;
+    padding-bottom: 48px;
+  }
+  .footer__cols {
+    flex-wrap: wrap;
+    gap: 40px 24px;
+    padding-left: 0;
+  }
+  .footer__col,
+  .footer__col--wide {
+    flex: 1 1 calc(50% - 12px);
+  }
+  .footer__col:nth-child(2),
+  .footer__col:nth-child(3) {
+    flex-grow: 1;
+  }
+  .footer__title {
+    margin-bottom: 20px;
+  }
+  .footer__bottom {
+    margin-top: 48px;
+  }
+  .footer__copy,
+  .footer__cards {
+    margin-left: 0;
+    padding-left: 0;
+  }
+  .footer__top {
+    right: 0;
+  }
+}
+
+/* Телефоны (320–600px) */
+@media (max-width: 600px) {
+  .topbar__inner,
+  .header,
+  .benefits,
+  .picks,
+  .collection,
+  .brands,
+  .reviews__title,
+  .reviews__band,
+  .footer__inner {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .topbar {
+    font-size: 12px;
+  }
+  .topbar__phone {
+    gap: 8px;
+  }
+  .topbar__item--wide {
+    display: none;
+  }
+  .topbar__item:nth-child(2)::before {
+    content: none;
+  }
+  .topbar__item + .topbar__item::before {
+    margin: 0 10px;
+  }
+
+  .header {
+    justify-content: center;
+    padding-top: 12px;
+  }
+  .header__logo img {
+    width: 180px;
+  }
+  .header__nav,
+  .header__tools {
+    flex: 1 1 100%;
+  }
+  .nav__list,
+  .header__tools {
+    justify-content: center;
+  }
+  .header__tools {
+    gap: 16px;
+    padding: 4px 0;
+  }
+  .nav__link {
+    padding: 8px 6px;
+    font-size: 15px;
+  }
+  .social__link {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero {
+    height: auto;
+    min-height: 440px;
+    padding: 56px 0 72px;
+  }
+  .hero::before {
+    width: 160px;
+    height: 24px;
+    margin-left: -80px;
+  }
+  .hero__content {
+    gap: 36px;
+  }
+  .hero__dots {
+    bottom: 26px;
+  }
+
+  .benefits {
+    margin-top: 24px;
+  }
+  .benefits__item,
+  .benefits__item--first,
+  .benefits__item--last {
+    gap: 16px;
+    padding: 14px 16px;
+  }
+  .benefits__title {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .picks,
+  .collection,
+  .brands,
+  .reviews {
+    padding-top: 56px;
+  }
+  .title {
+    margin-bottom: 28px;
+    font-size: 22px;
+    line-height: 30px;
+  }
+  .title__text {
+    flex: 0 1 auto;
+    padding: 0 30px;
+  }
+  .title__text::before,
+  .title__text::after {
+    width: 10px;
+    height: 10px;
+    margin-top: -5px;
+  }
+  .title__text::before {
+    left: 8px;
+  }
+  .title__text::after {
+    right: 8px;
+  }
+
+  .picks__grid,
+  .picks__col {
+    gap: 8px;
+  }
+  .pick::after {
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+  }
+  .pick--collection {
+    height: 420px;
+  }
+  .pick__label {
+    font-size: 10px;
+    line-height: 14px;
+  }
+  .pick__label--left {
+    left: 28px;
+  }
+  .pick__big {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pick__num {
+    font-size: 26px;
+    line-height: 26px;
+  }
+  .pick__off {
+    font-size: 32px;
+    line-height: 30px;
+  }
+  .pick__plus {
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+  }
+  .pick__btn {
+    top: 68%;
+    width: 84px;
+    margin-left: -42px;
+    padding: 7px 0;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .collection__grid {
+    gap: 10px;
+    padding: 8px;
+  }
+  .product {
+    flex-basis: calc((100% - 10px) / 2);
+  }
+  .product__badge {
+    top: 8px;
+    left: 8px;
+    width: 42px;
+    height: 42px;
+    font-size: 16px;
+  }
+  .product__badge small {
+    margin-top: -4px;
+    font-size: 9px;
+  }
+  .product__cart {
+    width: 92%;
+    margin-left: -46%;
+    padding: 10px 0 9px;
+    font-size: 11px;
+  }
+
+  .brands__list {
+    gap: 24px 32px;
+  }
+  .brands__logo {
+    max-width: 110px;
+  }
+
+  .reviews__band {
+    padding-top: 44px;
+  }
+  .reviews__band::before {
+    width: 200px;
+    height: 20px;
+    margin-left: -100px;
+  }
+  .review,
+  .review--right {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .review__photo {
+    width: 180px;
+  }
+  .review__body {
+    padding-bottom: 0;
+  }
+  .review__quote {
+    margin-bottom: 16px;
+  }
+
+  .footer__inner {
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+  .footer__col {
+    flex: 1 1 140px;
+  }
+  .footer__col--wide {
+    flex: 1 1 100%;
+  }
+}

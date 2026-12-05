@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shophia — Online Fashion Store: Clothing, Shoes, Accessories</title>
+  <meta name="description" content="Shophia online fashion store: mid-season sale up to 50% off, summer collection of jackets, shirts and sweaters, free shipping on orders over $200.">
+  <meta name="keywords" content="fashion store, online clothing store, women clothing, men clothing, leather jackets, accessories, summer collection, sale, Shophia">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Иконки Font Awesome 4.7 в виде SVG-спрайта (вместо подключения шрифта иконок) -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 -1536 1408 1792"><path transform="scale(1 -1)" d="M1408 296q0 -27 -10 -70.5t-21 -68.5q-21 -50 -122 -106q-94 -51 -186 -51q-27 0 -53 3.5t-57.5 12.5t-47 14.5t-55.5 20.5t-49 18q-98 35 -175 83q-127 79 -264 216t-216 264q-48 77 -83 175q-3 9 -18 49t-20.5 55.5t-14.5 47t-12.5 57.5t-3.5 53q0 92 51 186 q56 101 106 122q25 11 68.5 21t70.5 10q14 0 21 -3q18 -6 53 -76q11 -19 30 -54t35 -63.5t31 -53.5q3 -4 17.5 -25t21.5 -35.5t7 -28.5q0 -20 -28.5 -50t-62 -55t-62 -53t-28.5 -46q0 -9 5 -22.5t8.5 -20.5t14 -24t11.5 -19q76 -137 174 -235t235 -174q2 -1 19 -11.5t24 -14 t20.5 -8.5t22.5 -5q18 0 46 28.5t53 62t55 62t50 28.5q14 0 28.5 -7t35.5 -21.5t25 -17.5q25 -15 53.5 -31t63.5 -35t54 -30q70 -35 76 -53q3 -7 3 -21z"/></symbol>
+    <symbol id="i-facebook" viewBox="0 -1536 1024 1792"><path transform="scale(1 -1)" d="M959 1524v-264h-157q-86 0 -116 -36t-30 -108v-189h293l-39 -296h-254v-759h-306v759h-255v296h255v218q0 186 104 288.5t277 102.5q147 0 228 -12z"/></symbol>
+    <symbol id="i-twitter" viewBox="0 -1536 1664 1792"><path transform="scale(1 -1)" d="M1620 1128q-67 -98 -162 -167q1 -14 1 -42q0 -130 -38 -259.5t-115.5 -248.5t-184.5 -210.5t-258 -146t-323 -54.5q-271 0 -496 145q35 -4 78 -4q225 0 401 138q-105 2 -188 64.5t-114 159.5q33 -5 61 -5q43 0 85 11q-112 23 -185.5 111.5t-73.5 205.5v4q68 -38 146 -41 q-66 44 -105 115t-39 154q0 88 44 163q121 -149 294.5 -238.5t371.5 -99.5q-8 38 -8 74q0 134 94.5 228.5t228.5 94.5q140 0 236 -102q109 21 205 78q-37 -115 -142 -178q93 10 186 50z"/></symbol>
+    <symbol id="i-pinterest" viewBox="0 -1536 1536 1792"><path transform="scale(1 -1)" d="M1536 640q0 -209 -103 -385.5t-279.5 -279.5t-385.5 -103q-111 0 -218 32q59 93 78 164q9 34 54 211q20 -39 73 -67.5t114 -28.5q121 0 216 68.5t147 188.5t52 270q0 114 -59.5 214t-172.5 163t-255 63q-105 0 -196 -29t-154.5 -77t-109 -110.5t-67 -129.5t-21.5 -134 q0 -104 40 -183t117 -111q30 -12 38 20q2 7 8 31t8 30q6 23 -11 43q-51 61 -51 151q0 151 104.5 259.5t273.5 108.5q151 0 235.5 -82t84.5 -213q0 -170 -68.5 -289t-175.5 -119q-61 0 -98 43.5t-23 104.5q8 35 26.5 93.5t30 103t11.5 75.5q0 50 -27 83t-77 33 q-62 0 -105 -57t-43 -142q0 -73 25 -122l-99 -418q-17 -70 -13 -177q-206 91 -333 281t-127 423q0 209 103 385.5t279.5 279.5t385.5 103t385.5 -103t279.5 -279.5t103 -385.5z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 -1536 1536 1792"><path transform="scale(1 -1)" d="M1024 640q0 106 -75 181t-181 75t-181 -75t-75 -181t75 -181t181 -75t181 75t75 181zM1162 640q0 -164 -115 -279t-279 -115t-279 115t-115 279t115 279t279 115t279 -115t115 -279zM1270 1050q0 -38 -27 -65t-65 -27t-65 27t-27 65t27 65t65 27t65 -27t27 -65zM768 1270 q-7 0 -76.5 0.5t-105.5 0t-96.5 -3t-103 -10t-71.5 -18.5q-50 -20 -88 -58t-58 -88q-11 -29 -18.5 -71.5t-10 -103t-3 -96.5t0 -105.5t0.5 -76.5t-0.5 -76.5t0 -105.5t3 -96.5t10 -103t18.5 -71.5q20 -50 58 -88t88 -58q29 -11 71.5 -18.5t103 -10t96.5 -3t105.5 0t76.5 0.5 t76.5 -0.5t105.5 0t96.5 3t103 10t71.5 18.5q50 20 88 58t58 88q11 29 18.5 71.5t10 103t3 96.5t0 105.5t-0.5 76.5t0.5 76.5t0 105.5t-3 96.5t-10 103t-18.5 71.5q-20 50 -58 88t-88 58q-29 11 -71.5 18.5t-103 10t-96.5 3t-105.5 0t-76.5 -0.5zM1536 640q0 -229 -5 -317 q-10 -208 -124 -322t-322 -124q-88 -5 -317 -5t-317 5q-208 10 -322 124t-124 322q-5 88 -5 317t5 317q10 208 124 322t322 124q88 5 317 5t317 -5q208 -10 322 -124t124 -322q5 -88 5 -317z"/></symbol>
+    <symbol id="i-angle-down" viewBox="0 -1536 1152 1792"><path transform="scale(1 -1)" d="M1075 800q0 -13 -10 -23l-466 -466q-10 -10 -23 -10t-23 10l-466 466q-10 10 -10 23t10 23l50 50q10 10 23 10t23 -10l393 -393l393 393q10 10 23 10t23 -10l50 -50q10 -10 10 -23z"/></symbol>
+    <symbol id="i-angle-up" viewBox="0 -1536 1152 1792"><path transform="scale(1 -1)" d="M1075 352q0 -13 -10 -23l-50 -50q-10 -10 -23 -10t-23 10l-393 393l-393 -393q-10 -10 -23 -10t-23 10l-50 50q-10 10 -10 23t10 23l466 466q10 10 23 10t23 -10l466 -466q10 -10 10 -23z"/></symbol>
+    <symbol id="i-plane" viewBox="0 -1536 1408 1792"><path transform="scale(1 -1)" d="M1376 1376q44 -52 12 -148t-108 -172l-161 -161l160 -696q5 -19 -12 -33l-128 -96q-7 -6 -19 -6q-4 0 -7 1q-15 3 -21 16l-279 508l-259 -259l53 -194q5 -17 -8 -31l-96 -96q-9 -9 -23 -9h-2q-15 2 -24 13l-189 252l-252 189q-11 7 -13 23q-1 13 9 25l96 97q9 9 23 9 q6 0 8 -1l194 -53l259 259l-508 279q-14 8 -17 24q-2 16 9 27l128 128q14 13 30 8l665 -159l160 160q76 76 172 108t148 -12z"/></symbol>
+    <symbol id="i-clock" viewBox="0 -1536 1536 1792"><path transform="scale(1 -1)" d="M896 992v-448q0 -14 -9 -23t-23 -9h-320q-14 0 -23 9t-9 23v64q0 14 9 23t23 9h224v352q0 14 9 23t23 9h64q14 0 23 -9t9 -23zM1312 640q0 148 -73 273t-198 198t-273 73t-273 -73t-198 -198t-73 -273t73 -273t198 -198t273 -73t273 73t198 198t73 273zM1536 640 q0 -209 -103 -385.5t-279.5 -279.5t-385.5 -103t-385.5 103t-279.5 279.5t-103 385.5t103 385.5t279.5 279.5t385.5 103t385.5 -103t279.5 -279.5t103 -385.5z"/></symbol>
+    <symbol id="i-life-ring" viewBox="0 -1536 1792 1792"><path transform="scale(1 -1)" d="M896 1536q182 0 348 -71t286 -191t191 -286t71 -348t-71 -348t-191 -286t-286 -191t-348 -71t-348 71t-286 191t-191 286t-71 348t71 348t191 286t286 191t348 71zM896 1408q-190 0 -361 -90l194 -194q82 28 167 28t167 -28l194 194q-171 90 -361 90zM218 279l194 194 q-28 82 -28 167t28 167l-194 194q-90 -171 -90 -361t90 -361zM896 -128q190 0 361 90l-194 194q-82 -28 -167 -28t-167 28l-194 -194q171 -90 361 -90zM896 256q159 0 271.5 112.5t112.5 271.5t-112.5 271.5t-271.5 112.5t-271.5 -112.5t-112.5 -271.5t112.5 -271.5 t271.5 -112.5zM1380 473l194 -194q90 171 90 361t-90 361l-194 -194q28 -82 28 -167t-28 -167z"/></symbol>
+    <symbol id="i-rss" viewBox="0 -1536 1408 1792"><path transform="scale(1 -1)" d="M384 192q0 -80 -56 -136t-136 -56t-136 56t-56 136t56 136t136 56t136 -56t56 -136zM896 69q2 -28 -17 -48q-18 -21 -47 -21h-135q-25 0 -43 16.5t-20 41.5q-22 229 -184.5 391.5t-391.5 184.5q-25 2 -41.5 20t-16.5 43v135q0 29 21 47q17 17 43 17h5q160 -13 306 -80.5 t259 -181.5q114 -113 181.5 -259t80.5 -306zM1408 67q2 -27 -18 -47q-18 -20 -46 -20h-143q-26 0 -44.5 17.5t-19.5 42.5q-12 215 -101 408.5t-231.5 336t-336 231.5t-408.5 102q-25 1 -42.5 19.5t-17.5 43.5v143q0 28 20 46q18 18 44 18h3q262 -13 501.5 -120t425.5 -294 q187 -186 294 -425.5t120 -501.5z"/></symbol>
+  </svg>
+
+  <!-- Блок: верхняя полоса -->
+  <div class="topbar">
+    <div class="topbar__inner">
+      <a class="topbar__phone" href="tel:+001555801">
+        <svg class="topbar__icon" aria-hidden="true"><use href="#i-phone"></use></svg>Call +001 555 801
+      </a>
+      <ul class="topbar__links">
+        <li class="topbar__item topbar__item--wide"><a class="topbar__link" href="#">Welcome msg!</a></li>
+        <li class="topbar__item"><a class="topbar__link" href="#">My account</a></li>
+        <li class="topbar__item topbar__item--wide"><a class="topbar__link" href="#">My wishlist</a></li>
+        <li class="topbar__item"><a class="topbar__link" href="#">Login</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Блок: шапка (меню, логотип, соцсети, валюта) -->
+  <header class="header">
+    <nav class="header__nav nav" aria-label="Main menu">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#">Home</a></li>
+        <li><a class="nav__link" href="#picks">Gallery</a></li>
+        <li><a class="nav__link" href="#summer">Categories</a></li>
+        <li><a class="nav__link" href="#footer">Pages</a></li>
+      </ul>
+    </nav>
+
+    <h1 class="header__logo">
+      <a class="header__home" href="./"><img src="img/logo.webp" width="232" height="80" alt="Shophia — online fashion store"></a>
+    </h1>
+
+    <div class="header__tools">
+      <ul class="social">
+        <li><a class="social__link" href="#" aria-label="Shophia on Facebook"><svg class="social__icon" aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
+        <li><a class="social__link" href="#" aria-label="Shophia on Twitter"><svg class="social__icon" aria-hidden="true"><use href="#i-twitter"></use></svg></a></li>
+        <li><a class="social__link" href="#" aria-label="Shophia on Pinterest"><svg class="social__icon" aria-hidden="true"><use href="#i-pinterest"></use></svg></a></li>
+        <li><a class="social__link" href="#" aria-label="Shophia on Instagram"><svg class="social__icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
+      </ul>
+      <button class="currency" type="button" aria-label="Currency: Rupiah">Rupiah<svg class="currency__icon" aria-hidden="true"><use href="#i-angle-down"></use></svg></button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Блок: главный баннер -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__img" src="img/hero.webp" srcset="img/hero-800.webp 800w, img/hero.webp 1440w" sizes="100vw" width="1440" height="692" alt="Two models wearing a coral knit sweater and a grey T-shirt from the new collection" fetchpriority="high">
+      <div class="hero__content">
+        <div class="hero__box">
+          <p class="hero__season">Mid-Season</p>
+          <h2 class="hero__title" id="hero-title">Sale</h2>
+          <p class="hero__upto">Up to</p>
+          <p class="hero__discount"><strong>50<small>%</small> off</strong></p>
+        </div>
+        <a class="hero__btn" href="#summer">Shop now</a>
+      </div>
+      <div class="hero__dots" aria-hidden="true">
+        <span class="hero__dot"></span><span class="hero__dot hero__dot--active"></span><span class="hero__dot"></span><span class="hero__dot"></span>
+      </div>
+    </section>
+
+    <!-- Блок: преимущества магазина -->
+    <ul class="benefits" aria-label="Why shop with us">
+      <li class="benefits__item benefits__item--first">
+        <svg class="benefits__icon" aria-hidden="true"><use href="#i-plane"></use></svg>
+        <p class="benefits__text"><strong class="benefits__title">Free shipping</strong> In order min $200</p>
+      </li>
+      <li class="benefits__item benefits__item--middle">
+        <svg class="benefits__icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+        <p class="benefits__text"><strong class="benefits__title">30-days returns</strong> Money back guarantee</p>
+      </li>
+      <li class="benefits__item benefits__item--last">
+        <svg class="benefits__icon" aria-hidden="true"><use href="#i-life-ring"></use></svg>
+        <p class="benefits__text"><strong class="benefits__title">24/7 support</strong> Lifestyle support</p>
+      </li>
+    </ul>
+
+    <!-- Блок: подборка (HandPicked) -->
+    <section class="picks" id="picks" aria-labelledby="picks-title">
+      <h2 class="title" id="picks-title"><span class="title__text">HandPicked</span></h2>
+      <div class="picks__grid">
+        <div class="picks__col">
+          <a class="pick pick--boots" href="#">
+            <img class="pick__img" src="img/pick-boots.webp" width="400" height="400" alt="Black woven leather ankle boots" loading="lazy">
+            <span class="pick__plus" aria-hidden="true"></span>
+            <span class="pick__btn">Shop now</span>
+          </a>
+          <a class="pick pick--bracelet" href="#">
+            <img class="pick__img" src="img/pick-bracelet.webp" width="400" height="400" alt="Woven leather bracelet with a silver plate" loading="lazy">
+            <span class="pick__label pick__label--top"><strong class="pick__big">Discount 30%</strong> Jewellery product</span>
+          </a>
+        </div>
+        <a class="pick pick--collection" href="#">
+          <img class="pick__img" src="img/pick-collection.webp" width="460" height="820" alt="Model in a grey T-shirt from the Paris Hilton collection" loading="lazy">
+          <span class="pick__label pick__label--left"><em class="pick__brand">PARIS Hilton</em> <strong class="pick__big">Collection</strong></span>
+        </a>
+        <div class="picks__col">
+          <a class="pick pick--leather" href="#">
+            <img class="pick__img" src="img/pick-leather.webp" width="400" height="400" alt="Black braided leather bracelet" loading="lazy">
+            <strong class="pick__label pick__label--sale"><span class="pick__num">50<small>%</small></span> <span class="pick__off">off</span></strong>
+          </a>
+          <a class="pick pick--holder" href="#">
+            <img class="pick__img" src="img/pick-holder.webp" width="400" height="400" alt="Black leather card holder with a clear window" loading="lazy">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок: товары (Summer Collection) -->
+    <section class="collection" id="summer" aria-labelledby="summer-title">
+      <h2 class="title" id="summer-title"><span class="title__text">Summer Collection</span></h2>
+      <div class="collection__grid">
+        <article class="product">
+          <img class="product__img" src="img/product-shirt.webp" width="300" height="345" alt="Man in a black slim-fit shirt" loading="lazy">
+          <h3 class="product__name">Black slim-fit shirt</h3>
+          <p class="product__badge">20<small>%</small></p>
+          <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: black slim-fit shirt</span></a>
+        </article>
+        <article class="product">
+          <img class="product__img" src="img/product-scarf.webp" width="300" height="345" alt="Woman in a leather jacket with a white scarf" loading="lazy">
+          <h3 class="product__name">Leather jacket with scarf</h3>
+          <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: leather jacket with scarf</span></a>
+        </article>
+        <article class="product">
+          <img class="product__img" src="img/product-poncho.webp" width="300" height="345" alt="Woman in a plaid poncho and a black skirt" loading="lazy">
+          <h3 class="product__name">Plaid poncho</h3>
+          <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: plaid poncho</span></a>
+        </article>
+        <article class="product">
+          <img class="product__img" src="img/product-coat.webp" width="300" height="345" alt="Man in a brown leather trench coat" loading="lazy">
+          <h3 class="product__name">Brown leather trench coat</h3>
+          <p class="product__badge">40<small>%</small></p>
+          <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: brown leather trench coat</span></a>
+        </article>
+        <article class="product">
+          <img class="product__img" src="img/product-biker.webp" width="300" height="345" alt="Woman in a black leather biker jacket" loading="lazy">
+          <h3 class="product__name">Black biker jacket</h3>
+          <p class="product__badge">20<small>%</small></p>
+          <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: black biker jacket</span></a>
+        </article>
+        <article class="product">
+          <img class="product__img" src="img/product-jacket.webp" width="300" height="345" alt="Woman in a black zip leather jacket" loading="lazy">
+          <h3 class="product__name">Black zip leather jacket</h3>
+          <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: black zip leather jacket</span></a>
+        </article>
+        <article class="product">
+          <img class="product__img" src="img/product-sweater.webp" width="300" height="345" alt="Woman in a coral knit sweater with a jacket over her shoulder" loading="lazy">
+          <h3 class="product__name">Coral knit sweater</h3>
+          <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: coral knit sweater</span></a>
+        </article>
+        <article class="product">
+          <img class="product__img" src="img/product-tshirt.webp" width="300" height="345" alt="Man in a yellow polo T-shirt and sunglasses" loading="lazy">
+          <h3 class="product__name">Yellow polo T-shirt</h3>
+          <p class="product__badge">40<small>%</small></p>
+          <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: yellow polo T-shirt</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Блок: бренды -->
+    <section class="brands" aria-labelledby="brands-title">
+      <h2 class="title" id="brands-title"><span class="title__text">Our Brand</span></h2>
+      <ul class="brands__list">
+        <li><img class="brands__logo" src="img/brand-1.webp" width="125" height="98" alt="Bakery Business" loading="lazy"></li>
+        <li><img class="brands__logo" src="img/brand-2.webp" width="119" height="79" alt="Cavalier Collective Co" loading="lazy"></li>
+        <li><img class="brands__logo" src="img/brand-3.webp" width="147" height="80" alt="Harvest Co" loading="lazy"></li>
+        <li><img class="brands__logo" src="img/brand-4.webp" width="144" height="83" alt="Landlock Travel Co" loading="lazy"></li>
+        <li><img class="brands__logo" src="img/brand-5.webp" width="105" height="45" alt="Spectrum Solutions Systems" loading="lazy"></li>
+        <li><img class="brands__logo" src="img/brand-6.webp" width="151" height="45" alt="Home Energy" loading="lazy"></li>
+      </ul>
+    </section>
+
+    <!-- Блок: отзывы -->
+    <section class="reviews" aria-labelledby="reviews-title">
+      <h2 class="title reviews__title" id="reviews-title"><span class="title__text">Customers Says</span></h2>
+      <div class="reviews__band">
+        <figure class="review">
+          <img class="review__photo" src="img/review-sandra.webp" width="254" height="315" alt="Sandra Dewi" loading="lazy">
+          <figcaption class="review__body">
+            <blockquote class="review__quote"><p>Beautiful fabrics, a perfect fit and fast delivery. My clients love every piece.</p></blockquote>
+            <p class="review__name">Sandra Dewi</p>
+            <p class="review__role">Fashion stylist</p>
+          </figcaption>
+        </figure>
+        <figure class="review review--right">
+          <img class="review__photo" src="img/review-shaheer.webp" width="254" height="318" alt="Shaheer Sheikh" loading="lazy">
+          <figcaption class="review__body">
+            <blockquote class="review__quote"><p>Easy returns, friendly support and a collection that follows every new trend.</p></blockquote>
+            <p class="review__name">Shaheer Sheikh</p>
+            <p class="review__role">Designer</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Блок: подвал -->
+  <footer class="footer" id="footer">
+    <div class="footer__inner">
+      <div class="footer__cols">
+        <nav class="footer__col" aria-labelledby="f-shops">
+          <h2 class="footer__title" id="f-shops">Shops</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">New In</a></li>
+            <li><a class="footer__link" href="#">Women</a></li>
+            <li><a class="footer__link" href="#">Men</a></li>
+            <li><a class="footer__link" href="#">Shoes</a></li>
+            <li><a class="footer__link" href="#">Bags &amp; Accessories</a></li>
+            <li><a class="footer__link" href="#">Top Brands</a></li>
+            <li><a class="footer__link" href="#">Sale &amp; Special Offers</a></li>
+            <li><a class="footer__link" href="#">Lookbook</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-labelledby="f-info">
+          <h2 class="footer__title" id="f-info">Information</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">About us</a></li>
+            <li><a class="footer__link" href="#">Customer Service</a></li>
+            <li><a class="footer__link" href="#">New Collection</a></li>
+            <li><a class="footer__link" href="#">Best Sellers</a></li>
+            <li><a class="footer__link" href="#">Manufacturers</a></li>
+            <li><a class="footer__link" href="#">Privacy policy</a></li>
+            <li><a class="footer__link" href="#">Terms &amp; condition</a></li>
+            <li><a class="footer__link" href="#">Blog</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__col" aria-labelledby="f-service">
+          <h2 class="footer__title" id="f-service">Customer Service</h2>
+          <ul class="footer__list">
+            <li><a class="footer__link" href="#">Search Terms</a></li>
+            <li><a class="footer__link" href="#">Advanced Search</a></li>
+            <li><a class="footer__link" href="#">Orders and Returns</a></li>
+            <li><a class="footer__link" href="#">Contact Us</a></li>
+            <li><a class="footer__link" href="#">RSS</a></li>
+            <li><a class="footer__link" href="#">Help &amp; FAQs</a></li>
+            <li><a class="footer__link" href="#">Consultant</a></li>
+            <li><a class="footer__link" href="#">Store Locations</a></li>
+          </ul>
+        </nav>
+        <div class="footer__col footer__col--wide">
+          <h2 class="footer__title">Stay Connected</h2>
+          <ul class="footer-social">
+            <li><a class="footer-social__link" href="#" aria-label="Facebook"><svg class="footer-social__icon" aria-hidden="true"><use href="#i-facebook"></use></svg></a></li>
+            <li><a class="footer-social__link" href="#" aria-label="Twitter"><svg class="footer-social__icon" aria-hidden="true"><use href="#i-twitter"></use></svg></a></li>
+            <li><a class="footer-social__link" href="#" aria-label="Instagram"><svg class="footer-social__icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
+            <li><a class="footer-social__link" href="#" aria-label="Pinterest"><svg class="footer-social__icon" aria-hidden="true"><use href="#i-pinterest"></use></svg></a></li>
+            <li><a class="footer-social__link" href="#" aria-label="RSS feed"><svg class="footer-social__icon" aria-hidden="true"><use href="#i-rss"></use></svg></a></li>
+          </ul>
+          <form class="subscribe" action="#" method="post">
+            <label class="subscribe__title" for="subscribe-email">Subscribe <em class="subscribe__in">in</em> our news letter</label>
+            <div class="subscribe__row">
+              <input class="subscribe__input" id="subscribe-email" type="email" name="email" placeholder="Enter Your Email Address" autocomplete="email" required>
+              <button class="subscribe__btn" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copy">© 2015 Shopia Fashion Store Shopify.<br>All Rights Reserved. Ecommerce Software by Shopify.<br>Designed by MoccaLabs.com</p>
+        <img class="footer__cards" src="img/cards.png" width="166" height="20" alt="We accept Visa, Mastercard, American Express and Discover" loading="lazy">
+        <a class="footer__top" href="#" aria-label="Back to top"><svg class="footer__top-icon" aria-hidden="true"><use href="#i-angle-up"></use></svg></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
