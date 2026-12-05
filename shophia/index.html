@@ -6,13 +6,34 @@
   <title>Shophia — Online Fashion Store: Clothing, Shoes, Accessories</title>
   <meta name="description" content="Shophia online fashion store: mid-season sale up to 50% off, summer collection of jackets, shirts and sweaters, free shipping on orders over $200.">
   <meta name="keywords" content="fashion store, online clothing store, women clothing, men clothing, leather jackets, accessories, summer collection, sale, Shophia">
+  <link rel="canonical" href="https://jeinsinohi.github.io/seo3/shophia/">
   <link rel="icon" href="img/favicon.png" type="image/png">
+
+  <!-- Open Graph: карточка страницы при публикации ссылки в соцсетях и мессенджерах -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shophia">
+  <meta property="og:url" content="https://jeinsinohi.github.io/seo3/shophia/">
+  <meta property="og:title" content="Shophia — Mid-Season Sale: up to 50% off">
+  <meta property="og:description" content="Online fashion store: summer collection of leather jackets, shirts, sweaters and accessories. Free shipping on orders over $200, 30-day returns.">
+  <meta property="og:image" content="https://jeinsinohi.github.io/seo3/shophia/img/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://jeinsinohi.github.io/seo3/shophia/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shophia Mid-Season Sale up to 50% off: two models in a coral sweater and a grey T-shirt">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<!-- Микроразметка Schema.org: вся страница описывает магазин одежды (ClothingStore).
+     Внутри него: бренды (Brand), каталог летней коллекции с товарами (OfferCatalog → Product)
+     и отзывы покупателей (Review → Person). -->
+<body itemscope itemtype="https://schema.org/ClothingStore">
+  <meta itemprop="name" content="Shophia">
+  <meta itemprop="description" content="Shophia online fashion store: clothing, shoes and accessories for women and men, free shipping on orders over $200, 30-day returns and 24/7 support.">
 
   <!-- Иконки Font Awesome 4.7 в виде SVG-спрайта (вместо подключения шрифта иконок) -->
   <svg class="sprite" aria-hidden="true">
@@ -33,7 +54,7 @@
   <div class="topbar">
     <div class="topbar__inner">
       <a class="topbar__phone" href="tel:+001555801">
-        <svg class="topbar__icon" aria-hidden="true"><use href="#i-phone"></use></svg>Call +001 555 801
+        <svg class="topbar__icon" aria-hidden="true"><use href="#i-phone"></use></svg><span>Call <span itemprop="telephone">+001 555 801</span></span>
       </a>
       <ul class="topbar__links">
         <li class="topbar__item topbar__item--wide"><a class="topbar__link" href="#">Welcome msg!</a></li>
@@ -56,7 +77,7 @@
     </nav>
 
     <h1 class="header__logo">
-      <a class="header__home" href="./"><img src="img/logo.webp" width="232" height="80" alt="Shophia — online fashion store"></a>
+      <a class="header__home" href="./" itemprop="url"><img src="img/logo.webp" width="232" height="80" alt="Shophia — online fashion store" itemprop="logo"></a>
     </h1>
 
     <div class="header__tools">
@@ -66,6 +87,7 @@
         <li><a class="social__link" href="#" aria-label="Shophia on Pinterest"><svg class="social__icon" aria-hidden="true"><use href="#i-pinterest"></use></svg></a></li>
         <li><a class="social__link" href="#" aria-label="Shophia on Instagram"><svg class="social__icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a></li>
       </ul>
+      <meta itemprop="currenciesAccepted" content="IDR">
       <button class="currency" type="button" aria-label="Currency: Rupiah">Rupiah<svg class="currency__icon" aria-hidden="true"><use href="#i-angle-down"></use></svg></button>
     </div>
   </header>
@@ -74,7 +96,7 @@
 
     <!-- Блок: главный баннер -->
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero__img" src="img/hero.webp" srcset="img/hero-800.webp 800w, img/hero.webp 1440w" sizes="100vw" width="1440" height="692" alt="Two models wearing a coral knit sweater and a grey T-shirt from the new collection" fetchpriority="high">
+      <img class="hero__img" src="img/hero.webp" srcset="img/hero-800.webp 800w, img/hero.webp 1440w" sizes="100vw" width="1440" height="692" itemprop="image" alt="Two models wearing a coral knit sweater and a grey T-shirt from the new collection" fetchpriority="high">
       <div class="hero__content">
         <div class="hero__box">
           <p class="hero__season">Mid-Season</p>
@@ -137,50 +159,51 @@
     </section>
 
     <!-- Блок: товары (Summer Collection) -->
-    <section class="collection" id="summer" aria-labelledby="summer-title">
-      <h2 class="title" id="summer-title"><span class="title__text">Summer Collection</span></h2>
+    <section class="collection" id="summer" aria-labelledby="summer-title" itemprop="hasOfferCatalog" itemscope itemtype="https://schema.org/OfferCatalog">
+      <h2 class="title" id="summer-title"><span class="title__text" itemprop="name">Summer Collection</span></h2>
+      <meta itemprop="numberOfItems" content="8">
       <div class="collection__grid">
-        <article class="product">
-          <img class="product__img" src="img/product-shirt.webp" width="300" height="345" alt="Man in a black slim-fit shirt" loading="lazy">
-          <h3 class="product__name">Black slim-fit shirt</h3>
+        <article class="product" itemprop="itemListElement" itemscope itemtype="https://schema.org/Product">
+          <img class="product__img" src="img/product-shirt.webp" width="300" height="345" alt="Man in a black slim-fit shirt" loading="lazy" itemprop="image">
+          <h3 class="product__name" itemprop="name">Black slim-fit shirt</h3>
           <p class="product__badge">20<small>%</small></p>
           <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: black slim-fit shirt</span></a>
         </article>
-        <article class="product">
-          <img class="product__img" src="img/product-scarf.webp" width="300" height="345" alt="Woman in a leather jacket with a white scarf" loading="lazy">
-          <h3 class="product__name">Leather jacket with scarf</h3>
+        <article class="product" itemprop="itemListElement" itemscope itemtype="https://schema.org/Product">
+          <img class="product__img" src="img/product-scarf.webp" width="300" height="345" alt="Woman in a leather jacket with a white scarf" loading="lazy" itemprop="image">
+          <h3 class="product__name" itemprop="name">Leather jacket with scarf</h3>
           <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: leather jacket with scarf</span></a>
         </article>
-        <article class="product">
-          <img class="product__img" src="img/product-poncho.webp" width="300" height="345" alt="Woman in a plaid poncho and a black skirt" loading="lazy">
-          <h3 class="product__name">Plaid poncho</h3>
+        <article class="product" itemprop="itemListElement" itemscope itemtype="https://schema.org/Product">
+          <img class="product__img" src="img/product-poncho.webp" width="300" height="345" alt="Woman in a plaid poncho and a black skirt" loading="lazy" itemprop="image">
+          <h3 class="product__name" itemprop="name">Plaid poncho</h3>
           <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: plaid poncho</span></a>
         </article>
-        <article class="product">
-          <img class="product__img" src="img/product-coat.webp" width="300" height="345" alt="Man in a brown leather trench coat" loading="lazy">
-          <h3 class="product__name">Brown leather trench coat</h3>
+        <article class="product" itemprop="itemListElement" itemscope itemtype="https://schema.org/Product">
+          <img class="product__img" src="img/product-coat.webp" width="300" height="345" alt="Man in a brown leather trench coat" loading="lazy" itemprop="image">
+          <h3 class="product__name" itemprop="name">Brown leather trench coat</h3>
           <p class="product__badge">40<small>%</small></p>
           <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: brown leather trench coat</span></a>
         </article>
-        <article class="product">
-          <img class="product__img" src="img/product-biker.webp" width="300" height="345" alt="Woman in a black leather biker jacket" loading="lazy">
-          <h3 class="product__name">Black biker jacket</h3>
+        <article class="product" itemprop="itemListElement" itemscope itemtype="https://schema.org/Product">
+          <img class="product__img" src="img/product-biker.webp" width="300" height="345" alt="Woman in a black leather biker jacket" loading="lazy" itemprop="image">
+          <h3 class="product__name" itemprop="name">Black biker jacket</h3>
           <p class="product__badge">20<small>%</small></p>
           <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: black biker jacket</span></a>
         </article>
-        <article class="product">
-          <img class="product__img" src="img/product-jacket.webp" width="300" height="345" alt="Woman in a black zip leather jacket" loading="lazy">
-          <h3 class="product__name">Black zip leather jacket</h3>
+        <article class="product" itemprop="itemListElement" itemscope itemtype="https://schema.org/Product">
+          <img class="product__img" src="img/product-jacket.webp" width="300" height="345" alt="Woman in a black zip leather jacket" loading="lazy" itemprop="image">
+          <h3 class="product__name" itemprop="name">Black zip leather jacket</h3>
           <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: black zip leather jacket</span></a>
         </article>
-        <article class="product">
-          <img class="product__img" src="img/product-sweater.webp" width="300" height="345" alt="Woman in a coral knit sweater with a jacket over her shoulder" loading="lazy">
-          <h3 class="product__name">Coral knit sweater</h3>
+        <article class="product" itemprop="itemListElement" itemscope itemtype="https://schema.org/Product">
+          <img class="product__img" src="img/product-sweater.webp" width="300" height="345" alt="Woman in a coral knit sweater with a jacket over her shoulder" loading="lazy" itemprop="image">
+          <h3 class="product__name" itemprop="name">Coral knit sweater</h3>
           <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: coral knit sweater</span></a>
         </article>
-        <article class="product">
-          <img class="product__img" src="img/product-tshirt.webp" width="300" height="345" alt="Man in a yellow polo T-shirt and sunglasses" loading="lazy">
-          <h3 class="product__name">Yellow polo T-shirt</h3>
+        <article class="product" itemprop="itemListElement" itemscope itemtype="https://schema.org/Product">
+          <img class="product__img" src="img/product-tshirt.webp" width="300" height="345" alt="Man in a yellow polo T-shirt and sunglasses" loading="lazy" itemprop="image">
+          <h3 class="product__name" itemprop="name">Yellow polo T-shirt</h3>
           <p class="product__badge">40<small>%</small></p>
           <a class="product__cart" href="#">+ Add to cart<span class="visually-hidden">: yellow polo T-shirt</span></a>
         </article>
@@ -191,12 +214,12 @@
     <section class="brands" aria-labelledby="brands-title">
       <h2 class="title" id="brands-title"><span class="title__text">Our Brand</span></h2>
       <ul class="brands__list">
-        <li><img class="brands__logo" src="img/brand-1.webp" width="125" height="98" alt="Bakery Business" loading="lazy"></li>
-        <li><img class="brands__logo" src="img/brand-2.webp" width="119" height="79" alt="Cavalier Collective Co" loading="lazy"></li>
-        <li><img class="brands__logo" src="img/brand-3.webp" width="147" height="80" alt="Harvest Co" loading="lazy"></li>
-        <li><img class="brands__logo" src="img/brand-4.webp" width="144" height="83" alt="Landlock Travel Co" loading="lazy"></li>
-        <li><img class="brands__logo" src="img/brand-5.webp" width="105" height="45" alt="Spectrum Solutions Systems" loading="lazy"></li>
-        <li><img class="brands__logo" src="img/brand-6.webp" width="151" height="45" alt="Home Energy" loading="lazy"></li>
+        <li itemprop="brand" itemscope itemtype="https://schema.org/Brand"><img class="brands__logo" src="img/brand-1.webp" width="125" height="98" alt="Bakery Business" loading="lazy" itemprop="logo"><meta itemprop="name" content="Bakery Business"></li>
+        <li itemprop="brand" itemscope itemtype="https://schema.org/Brand"><img class="brands__logo" src="img/brand-2.webp" width="119" height="79" alt="Cavalier Collective Co" loading="lazy" itemprop="logo"><meta itemprop="name" content="Cavalier Collective Co"></li>
+        <li itemprop="brand" itemscope itemtype="https://schema.org/Brand"><img class="brands__logo" src="img/brand-3.webp" width="147" height="80" alt="Harvest Co" loading="lazy" itemprop="logo"><meta itemprop="name" content="Harvest Co"></li>
+        <li itemprop="brand" itemscope itemtype="https://schema.org/Brand"><img class="brands__logo" src="img/brand-4.webp" width="144" height="83" alt="Landlock Travel Co" loading="lazy" itemprop="logo"><meta itemprop="name" content="Landlock Travel Co"></li>
+        <li itemprop="brand" itemscope itemtype="https://schema.org/Brand"><img class="brands__logo" src="img/brand-5.webp" width="105" height="45" alt="Spectrum Solutions Systems" loading="lazy" itemprop="logo"><meta itemprop="name" content="Spectrum Solutions Systems"></li>
+        <li itemprop="brand" itemscope itemtype="https://schema.org/Brand"><img class="brands__logo" src="img/brand-6.webp" width="151" height="45" alt="Home Energy" loading="lazy" itemprop="logo"><meta itemprop="name" content="Home Energy"></li>
       </ul>
     </section>
 
@@ -204,20 +227,26 @@
     <section class="reviews" aria-labelledby="reviews-title">
       <h2 class="title reviews__title" id="reviews-title"><span class="title__text">Customers Says</span></h2>
       <div class="reviews__band">
-        <figure class="review">
+        <figure class="review" itemprop="review" itemscope itemtype="https://schema.org/Review">
           <img class="review__photo" src="img/review-sandra.webp" width="254" height="315" alt="Sandra Dewi" loading="lazy">
           <figcaption class="review__body">
-            <blockquote class="review__quote"><p>Beautiful fabrics, a perfect fit and fast delivery. My clients love every piece.</p></blockquote>
-            <p class="review__name">Sandra Dewi</p>
-            <p class="review__role">Fashion stylist</p>
+            <blockquote class="review__quote" itemprop="reviewBody"><p>Beautiful fabrics, a perfect fit and fast delivery. My clients love every piece.</p></blockquote>
+            <div itemprop="author" itemscope itemtype="https://schema.org/Person">
+              <link itemprop="image" href="img/review-sandra.webp">
+              <p class="review__name" itemprop="name">Sandra Dewi</p>
+              <p class="review__role" itemprop="jobTitle">Fashion stylist</p>
+            </div>
           </figcaption>
         </figure>
-        <figure class="review review--right">
+        <figure class="review review--right" itemprop="review" itemscope itemtype="https://schema.org/Review">
           <img class="review__photo" src="img/review-shaheer.webp" width="254" height="318" alt="Shaheer Sheikh" loading="lazy">
           <figcaption class="review__body">
-            <blockquote class="review__quote"><p>Easy returns, friendly support and a collection that follows every new trend.</p></blockquote>
-            <p class="review__name">Shaheer Sheikh</p>
-            <p class="review__role">Designer</p>
+            <blockquote class="review__quote" itemprop="reviewBody"><p>Easy returns, friendly support and a collection that follows every new trend.</p></blockquote>
+            <div itemprop="author" itemscope itemtype="https://schema.org/Person">
+              <link itemprop="image" href="img/review-shaheer.webp">
+              <p class="review__name" itemprop="name">Shaheer Sheikh</p>
+              <p class="review__role" itemprop="jobTitle">Designer</p>
+            </div>
           </figcaption>
         </figure>
       </div>
@@ -290,6 +319,7 @@
       <div class="footer__bottom">
         <p class="footer__copy">© 2015 Shopia Fashion Store Shopify.<br>All Rights Reserved. Ecommerce Software by Shopify.<br>Designed by MoccaLabs.com</p>
         <img class="footer__cards" src="img/cards.png" width="166" height="20" alt="We accept Visa, Mastercard, American Express and Discover" loading="lazy">
+        <meta itemprop="paymentAccepted" content="Visa, Mastercard, American Express, Discover">
         <a class="footer__top" href="#" aria-label="Back to top"><svg class="footer__top-icon" aria-hidden="true"><use href="#i-angle-up"></use></svg></a>
       </div>
     </div>
